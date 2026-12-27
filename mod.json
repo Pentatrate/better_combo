@@ -1,12 +1,14 @@
 {
 	"id": "better_combo",
 	"name": "Better Combo",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"author": "Pentatrate",
 	"description": "Unifies existing mods adjusting the imgui combo input and ease property.",
 	"config": {},
 	"depends": {
 		"utilitools": ">=1.4.12"
 	},
-	"conflicts": {}
+	"conflicts": {
+		"ease_outQuad": ""
+	}
 }
