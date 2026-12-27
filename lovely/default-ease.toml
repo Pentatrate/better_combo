@@ -1,0 +1,17 @@
+[manifest]
+dump_lua = true
+priority = 0
+version = "1.0.0"
+
+# Default ease ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''local enabled = true'''
+payload = '''
+if propertyType == "ease" and (properties.default == nil or ({ [""] = true, linear = true, Linear = true })[properties.default]) then
+	properties.default = mods.better_combo.config.defaultEase
+end'''
+position = "after"
+target = "obj/Event.lua"
+times = 1

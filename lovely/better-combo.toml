@@ -1,0 +1,14 @@
+[manifest]
+dump_lua = true
+priority = 0
+version = "1.0.0"
+
+# Combo adjust ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''if imgui.BeginCombo(text, var) then'''
+payload = '''if imgui.BeginCombo(text, var, mods.better_combo.config.betterCombo and imgui.ImGuiComboFlags_HeightLargest + imgui.ImGuiComboFlags_NoArrowButton + imgui.ImGuiComboFlags_WidthFitPreview or nil) then'''
+position = "at"
+target = "lib/imguihelper.lua"
+times = 1

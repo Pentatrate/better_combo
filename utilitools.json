@@ -1,0 +1,15 @@
+{
+	"files": {
+		"config": {
+			"extension": "lua",
+			"load": true
+		},
+		"configOptions": {
+			"extension": "lua",
+			"load": true,
+			"call": true
+		}
+	},
+	"config": true,
+	"cullConfig": true
+}

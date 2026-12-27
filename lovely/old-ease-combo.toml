@@ -1,0 +1,26 @@
+[manifest]
+dump_lua = true
+priority = 0
+version = "1.0.0"
+
+# Old ease ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''if propertyType == 'ease' then'''
+payload = '''
+if propertyType == 'ease' and mods.better_combo.config.oldEaseCombo then
+	-- Penta: appparently Event.enum.ease is deprecated so we make our own eases
+	local eases = { "linear" }
+	for _, easeShape in ipairs(Event.enum.easeShape) do
+		if easeShape ~= "Linear" then
+			for _, easeDirection in ipairs(Event.enum.easeDirection) do
+				table.insert(eases, easeDirection .. easeShape)
+			end
+		end
+	end
+	event[propertyName] = helpers.dropdown(imguiUniqueName, event[propertyName], eases)
+elseif propertyType == 'ease' then'''
+position = "at"
+target = "obj/Event.lua"
+times = 1
